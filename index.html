@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProfileSmith — macOS 描述文件管理器</title>
-<meta name="description" content="ProfileSmith 是原生 macOS 描述文件管理器：自动索引本机所有 .mobileprovision / .provisionprofile，一眼看清到期状态、Team、证书与 Entitlements，支持导入、导出、批量清理和 IPA 归档预览。">
+<meta name="description" content="ProfileSmith 是原生 macOS 描述文件管理器：自动索引本机所有 .mobileprovision / .provisionprofile，看清哪些快过期、哪些在这台 Mac 上能签名，支持安装、导出、比较、批量清理和 IPA 签名检查。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ProfileSmith — macOS 描述文件管理器">
-<meta property="og:description" content="自动索引本机描述文件，一眼看清到期状态、Team、证书与 Entitlements。">
+<meta property="og:description" content="ProfileSmith 是原生 macOS 描述文件管理器：自动索引本机所有 .mobileprovision / .provisionprofile，看清哪些快过期、哪些在这台 Mac 上能签名，支持安装、导出、比较、批量清理和 IPA 签名检查。">
 <meta property="og:image" content="assets/icon-256.png">
 <meta name="theme-color" content="#eef1f0">
 <meta name="color-scheme" content="light dark">
@@ -45,9 +45,10 @@
       <span>ProfileSmith</span>
     </a>
     <nav class="nav" data-i18n-attr="aria-label:navLabel" aria-label="页面导航">
-      <a href="#status" data-i18n="nav.status">到期看板</a>
+      <a href="#status" data-i18n="nav.status">状态</a>
       <a href="#features" data-i18n="nav.features">功能</a>
       <a href="#window" data-i18n="nav.window">截图</a>
+      <a href="#archives" data-i18n="nav.package">安装包检查</a>
       <a href="#install" data-i18n="nav.install">安装</a>
     </nav>
     <div class="controls">
@@ -88,7 +89,7 @@
           <span class="h1-top" data-i18n="hero.title1">每一张描述文件，</span>
           <span class="h1-bottom" data-i18n="hero.title2">都归档在册。</span>
         </h1>
-        <p class="lead" data-i18n-html="hero.lead">ProfileSmith 自动索引本机所有 <code>.mobileprovision</code> / <code>.provisionprofile</code>，一眼看清哪些快过期、属于哪个 Team、绑定了哪些证书和 Entitlements，并支持导入、导出与批量清理。</p>
+        <p class="lead" data-i18n-html="hero.lead">ProfileSmith 自动索引本机所有 <code>.mobileprovision</code> / <code>.provisionprofile</code>，一眼看清哪些快过期、哪些在这台 Mac 上真正能签名，并支持安装、导出、比较和批量清理。</p>
         <!-- 默认指向最新 Release 页面，脚本读取 GitHub API 后换成对应芯片安装包的直链 -->
         <div class="downloads" id="downloads">
           <a class="btn btn-primary" id="dl-arm" data-arch="arm64" href="https://github.com/wangwanjie/ProfileSmith/releases/latest">
@@ -125,25 +126,40 @@
   <section class="section status-sec" id="status">
     <div class="wrap">
       <header class="sec-head reveal">
-        <p class="code">PS-A · <span data-i18n="status.code">到期看板</span></p>
-        <h2 data-i18n="status.title">红黄绿三色，到期一眼可辨</h2>
-        <p class="sub" data-i18n="status.sub">状态列与菜单栏图标会标出已过期和 30 天内到期的描述文件，剩余天数随每次刷新重新计算。</p>
+        <p class="code">PS-A · <span data-i18n="status.code">状态看板</span></p>
+        <h2 data-i18n="status.title">还剩几天、能否签名，一眼可辨</h2>
+        <p class="sub" data-i18n="status.sub">列表直接显示每个描述文件的剩余天数，并核对钥匙串里的私钥和证书有效期，告诉你这台 Mac 能不能用它签名。</p>
       </header>
       <div class="stamps">
-        <article class="stamp reveal" data-tone="bad">
-          <span class="badge" data-tone="bad"><i></i><span data-i18n="st.expired">已过期</span></span>
-          <h3 data-i18n="status.bad.title">已过期</h3>
-          <p data-i18n="status.bad.text">「文件 → 清理过期描述文件…」确认后把全部过期项一次性移到废纸篓。</p>
+        <article class="stamp reveal" data-tone="ok">
+          <span class="badge" data-tone="ok"><i></i><span data-i18n="st.valid">有效</span></span>
+          <h3 data-i18n="status.ok.title">有效</h3>
+          <p data-i18n="status.ok.text">显示剩余天数和到期日期，可以按到期时间排序。</p>
         </article>
         <article class="stamp reveal" data-tone="warn">
           <span class="badge" data-tone="warn"><i></i><span data-i18n="status.warn.badge">30 天内到期</span></span>
           <h3 data-i18n="status.warn.title">即将到期</h3>
-          <p data-i18n="status.warn.text">显示剩余天数，用「30 天内到期」筛选单独列出，及早在开发者后台续签。</p>
+          <p data-i18n="status.warn.text">边栏的「即将到期」单独列出，菜单栏图标旁显示数量。</p>
+        </article>
+        <article class="stamp reveal" data-tone="bad">
+          <span class="badge" data-tone="bad"><i></i><span data-i18n="st.expired">已过期</span></span>
+          <h3 data-i18n="status.bad.title">已过期</h3>
+          <p data-i18n="status.bad.text">在边栏的「已过期」中集中查看，用「清理」一次移到废纸篓。</p>
         </article>
         <article class="stamp reveal" data-tone="ok">
-          <span class="badge" data-tone="ok"><i></i><span data-i18n="st.valid">有效</span></span>
-          <h3 data-i18n="status.ok.title">有效</h3>
-          <p data-i18n="status.ok.text">按开发、分发、企业、Mac 等条件筛选，列表支持多列排序。</p>
+          <span class="badge" data-tone="ok"><i></i><span data-i18n="sign.ready.badge">可签名</span></span>
+          <h3 data-i18n="sign.ready.title">可以签名</h3>
+          <p data-i18n="sign.ready.text">这台 Mac 上有匹配证书的私钥，可以直接用它签名。</p>
+        </article>
+        <article class="stamp reveal" data-tone="warn">
+          <span class="badge" data-tone="warn"><i></i><span data-i18n="sign.key.badge">缺少私钥</span></span>
+          <h3 data-i18n="sign.key.title">缺少私钥</h3>
+          <p data-i18n="sign.key.text">钥匙串里没有匹配证书的私钥，需要向创建证书的同事索取 .p12 文件并导入。</p>
+        </article>
+        <article class="stamp reveal" data-tone="bad">
+          <span class="badge" data-tone="bad"><i></i><span data-i18n="sign.cert.badge">证书已过期</span></span>
+          <h3 data-i18n="sign.cert.title">证书已过期</h3>
+          <p data-i18n="sign.cert.text">描述文件里的证书全部过期，需要用新证书重新生成描述文件。</p>
         </article>
       </div>
     </div>
@@ -154,7 +170,7 @@
       <header class="sec-head reveal">
         <p class="code">PS-B · <span data-i18n="features.code">功能索引</span></p>
         <h2 data-i18n="features.title">从索引到清理，整个档案柜都在手边</h2>
-        <p class="sub" data-i18n="features.sub">识别 iOS 开发 / Ad Hoc / App Store / 企业，以及 Mac 开发 / App Store / Developer ID 描述文件。</p>
+        <p class="sub" data-i18n="features.sub">识别开发、Ad Hoc、App Store、企业和 Developer ID 描述文件，覆盖 iOS、macOS、tvOS、watchOS 和 visionOS。</p>
       </header>
       <div class="drawer" id="feature-grid"></div>
     </div>
@@ -165,7 +181,7 @@
       <header class="sec-head reveal">
         <p class="code">PS-C · <span data-i18n="window.code">实物照片</span></p>
         <h2 data-i18n="window.title">原生 AppKit 界面</h2>
-        <p class="sub" data-i18n="window.sub">左侧是全部描述文件，右侧是概要、详情与预览。截图中的描述文件均为演示数据。</p>
+        <p class="sub" data-i18n="window.sub">左侧边栏筛选，中间是列表，右侧是详情。截图中的描述文件均为演示数据。</p>
       </header>
       <div class="shot-tabs reveal" role="tablist" id="shot-tabs">
         <button type="button" role="tab" data-shot="light" data-i18n="theme.light">浅色</button>
@@ -176,8 +192,8 @@
           <img id="shot-img" src="assets/screenshots/main-light-1600.webp"
                srcset="assets/screenshots/main-light-800.webp 800w, assets/screenshots/main-light-1600.webp 1600w"
                sizes="(max-width: 1180px) 94vw, 1120px"
-               width="1600" height="919" loading="lazy" decoding="async"
-               data-i18n-attr="alt:window.alt" alt="ProfileSmith 主界面：描述文件列表与详情">
+               width="1600" height="928" loading="lazy" decoding="async"
+               data-i18n-attr="alt:window.alt" alt="ProfileSmith 主界面：边栏、描述文件列表与详情">
         </picture>
       </figure>
     </div>
@@ -187,9 +203,9 @@
     <div class="wrap archive-grid">
       <div class="reveal">
         <p class="code">PS-D · <span data-i18n="archive.code">拆封检视</span></p>
-        <h2 data-i18n="archive.title">不解包，也能看清内嵌描述文件</h2>
-        <p class="sub" data-i18n="archive.sub">预览 IPA、XCArchive、App、App Extension 的 Info.plist 与内嵌描述文件。预览 IPA 时只解压需要的两个文件，并在后台完成，大体积 IPA 也不会卡住界面。</p>
-        <p class="sub" data-i18n="archive.finder">在 Finder 中右键描述文件 →「打开方式 → ProfileSmith」：未导入的自动导入，已存在的直接定位。</p>
+        <h2 data-i18n="archive.title">打开安装包，检查签名配置</h2>
+        <p class="sub" data-i18n="archive.sub">打开 IPA、Archive 或 App，列出主 App 和全部扩展，提示描述文件过期、缺失、Bundle ID 不匹配和团队不一致，并可直接安装其中的描述文件。读取 IPA 时不写临时文件。</p>
+        <p class="sub" data-i18n="archive.finder">在访达中右键描述文件、IPA 或 Archive →「打开方式 → ProfileSmith」：描述文件未安装时自动安装，已安装时直接定位；安装包会打开检查窗口。</p>
       </div>
       <div class="filetypes reveal" aria-hidden="true">
         <span class="ft" style="--d:0">.ipa</span>
@@ -209,12 +225,18 @@
         <h2 data-i18n="keys.title">常用操作都有快捷键</h2>
       </header>
       <ul class="keys reveal">
-        <li><span class="kbd">⌘ O</span><span data-i18n="keys.import">导入描述文件</span></li>
-        <li><span class="kbd">⌘ R</span><span data-i18n="keys.refresh">刷新索引</span></li>
-        <li><span class="kbd" data-i18n="keys.spaceKey">空格 / 双击</span><span data-i18n="keys.preview">预览选中项</span></li>
-        <li><span class="kbd">⌘ C</span><span data-i18n="keys.copy">复制选中行</span></li>
-        <li><span class="kbd">Delete</span><span data-i18n="keys.trash">移到废纸篓</span></li>
-        <li><span class="kbd">⌘ ,</span><span data-i18n="keys.settings">偏好设置</span></li>
+        <li><span class="kbd">⌘ O</span><span data-i18n="keys.open">打开或安装</span></li>
+        <li><span class="kbd">⌘ F</span><span data-i18n="keys.search">搜索描述文件</span></li>
+        <li><span class="kbd">⌘ D</span><span data-i18n="keys.compare">比较选中的两项</span></li>
+        <li><span class="kbd" data-i18n="keys.windowKey">双击 / ⌘ ↩</span><span data-i18n="keys.window">在新窗口中打开</span></li>
+        <li><span class="kbd">⇧ ⌘ R</span><span data-i18n="keys.reveal">在访达中显示</span></li>
+        <li><span class="kbd">⌘ E</span><span data-i18n="keys.export">导出</span></li>
+        <li><span class="kbd">⇧ ⌘ C / ⌥ ⌘ C</span><span data-i18n="keys.copy">拷贝 Bundle ID / UUID</span></li>
+        <li><span class="kbd">Delete / ⌘ ⌫</span><span data-i18n="keys.trash">移到废纸篓</span></li>
+        <li><span class="kbd">⌘ Z</span><span data-i18n="keys.undo">撤销</span></li>
+        <li><span class="kbd">⇧ ⌘ K</span><span data-i18n="keys.cleanup">清理</span></li>
+        <li><span class="kbd">⌥ ⌘ I</span><span data-i18n="keys.detail">显示或隐藏详情</span></li>
+        <li><span class="kbd">⌘ ,</span><span data-i18n="keys.settings">设置</span></li>
       </ul>
     </div>
   </section>
@@ -229,7 +251,7 @@
       <ol class="steps reveal">
         <li data-i18n-html="install.s1">下载与本机芯片匹配的 DMG：Apple 芯片选 <code>arm64</code>，Intel 芯片选 <code>x86_64</code>。</li>
         <li data-i18n="install.s2">打开 DMG，把 ProfileSmith 拖进「应用程序」文件夹，再从「应用程序」中打开。</li>
-        <li data-i18n="install.s3">ProfileSmith 会自动索引本机的描述文件；也可以把描述文件或 IPA 直接拖进窗口导入、预览。</li>
+        <li data-i18n="install.s3">ProfileSmith 会自动索引本机的描述文件；把描述文件拖进窗口即可安装，拖入 IPA、App 或 Archive 可以检查签名配置。</li>
         <li data-i18n="install.s4">之后的新版本由内置的 Sparkle 自动更新，会按本机芯片下载对应的安装包。</li>
       </ol>
       <div class="downloads downloads-end reveal" id="downloads-end">

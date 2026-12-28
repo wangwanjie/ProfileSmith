@@ -5,7 +5,7 @@
 <h1 align="center">ProfileSmith</h1>
 
 <p align="center">
-  原生 macOS 描述文件管理器：自动索引本机所有 <code>.mobileprovision</code> / <code>.provisionprofile</code>，一眼看清哪些快过期、属于哪个 Team、绑定了哪些证书和 Entitlements，并支持导入、导出、批量清理；也可以直接预览 <code>.ipa</code>、<code>.xcarchive</code>、<code>.app</code>、<code>.appex</code> 里内嵌的描述文件。
+  原生 macOS 描述文件管理器：自动索引本机所有 <code>.mobileprovision</code> / <code>.provisionprofile</code>，一眼看清哪些快过期、哪些在这台 Mac 上真正能签名，并支持安装、导出、比较和批量清理；也可以检查 <code>.ipa</code>、<code>.xcarchive</code>、<code>.app</code>、<code>.appex</code> 的签名配置。
 </p>
 
 <p align="center">
@@ -48,26 +48,33 @@ ProfileSmith 为 Apple 芯片和 Intel 芯片分别提供安装包，需要 **ma
 
 ## 功能
 
-- **自动索引**：扫描 `~/Library/MobileDevice/Provisioning Profiles` 与 `~/Library/Developer/Xcode/UserData/Provisioning Profiles`，增量索引；目录有变化时自动刷新。
-- **全文搜索与筛选**：按名称、Bundle ID、Team、UUID、Entitlements 等任意内容搜索（支持子串匹配）；按即将过期、已过期、开发、分发、企业、Mac 等条件筛选，列表支持多列排序。
-- **到期提醒**：状态列与菜单栏图标标出已过期、30 天内到期的描述文件。
-- **详情查看**：概要、Entitlements、证书摘要（SHA1 / SHA256）和完整的原始 plist 结构树；正确识别 iOS 开发 / Ad Hoc / App Store / 企业，以及 Mac 开发 / App Store / Developer ID。
-- **文件管理**：导入（拖入或 ⌘O）、导出、在 Finder 中显示、美化文件名（自动备份原文件）、移到废纸篓、彻底删除、一键清理所有过期描述文件。
-- **证书导出**：在“详情”页右键证书节点，可导出为 `.cer`（DER）或 `.pem`，或复制 SHA1 / SHA256。
-- **归档预览**：预览 IPA、XCArchive、App、App Extension 的 Info.plist 与内嵌描述文件。
-- **Finder 集成**：在 Finder 中右键描述文件 →“打开方式 → ProfileSmith”，未导入的会自动导入，已存在的会直接定位。
-- **多语言与外观**：简体中文、繁体中文、English，浅色 / 深色 / 跟随系统，均可在偏好设置中即时切换。
+- **签名状态**：核对钥匙串里的私钥和证书有效期，标出可签名、缺少私钥和证书已过期的描述文件。
+- **自动索引**：扫描 `~/Library/Developer/Xcode/UserData/Provisioning Profiles` 与 `~/Library/MobileDevice/Provisioning Profiles`，目录有变化时自动刷新。
+- **搜索与筛选**：按名称、Bundle ID、团队、UUID、证书、权限或设备 UDID 搜索，多个关键字用空格分隔；边栏按状态、类型、平台和团队筛选。UUID、UDID 和证书指纹需要输入至少 6 个字符。
+- **详情**：有效期、权限、证书、设备清单和 plist 源码；证书可导出为 `.cer` 或 `.pem`。
+- **比较**：选中两个描述文件，查看权限、证书和设备的差异。
+- **清理**：找出已过期、已有新版本和重复的描述文件，确认后移到废纸篓，可以撤销。
+- **安装包检查**：列出 IPA、Archive、App 里的主 App 和全部扩展，检查描述文件过期、Bundle ID 不匹配等问题，并可安装其中的描述文件。
+- **文件管理**：拖入安装、批量导出、按名称或 UUID 重命名、拷贝 ExportOptions 片段。安装位置默认自动选择，可在设置中指定。
+- **菜单栏**：显示即将到期的描述文件，点击定位。
+- **多语言与外观**：简体中文、繁体中文、English；浅色、深色或跟随系统。
 
 ### 快捷键
 
 | 操作 | 快捷键 |
 | --- | --- |
-| 导入描述文件 | ⌘O |
-| 刷新索引 | ⌘R |
-| 预览选中项 | 空格 / 双击 |
-| 复制选中行 | ⌘C |
-| 移到废纸篓 | Delete |
-| 偏好设置 | ⌘, |
+| 打开或安装 | ⌘O |
+| 搜索描述文件 | ⌘F |
+| 比较选中的两项 | ⌘D |
+| 在新窗口中打开 | 双击 / ⌘↩ |
+| 在访达中显示 | ⇧⌘R |
+| 导出 | ⌘E |
+| 拷贝 Bundle ID / UUID | ⇧⌘C / ⌥⌘C |
+| 移到废纸篓 | Delete / ⌘⌫ |
+| 撤销 | ⌘Z |
+| 清理 | ⇧⌘K |
+| 显示或隐藏详情 | ⌥⌘I |
+| 设置 | ⌘, |
 
 ## 系统要求
 
