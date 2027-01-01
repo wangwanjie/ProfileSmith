@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProfileSmith Support · 技术支持</title>
+<meta name="description" content="Common questions about ProfileSmith and how to get help.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+main.doc { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; line-height: 1.75; }
+.doc h1 { font-size: 32px; margin: 0 0 8px; }
+.doc h2 { font-size: 20px; margin: 36px 0 8px; }
+.doc p, .doc li { color: var(--ink-2); }
+.doc .date { color: var(--muted); }
+.doc ul { padding-left: 20px; list-style: disc; }
+.doc nav { margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
+.doc a { color: var(--blue); }
+.js .doc article { display: none; }
+.js .doc article.on { display: block; }
+</style>
+<script>
+  // 语言取自 ?lang=，其次为浏览器语言；禁用脚本时三种语言依次显示
+  var root = document.documentElement;
+  root.classList.add("js");
+  if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) { root.dataset.theme = "dark"; }
+  function show(lang) {
+    document.querySelectorAll(".doc article").forEach(function (a) { a.classList.toggle("on", a.id === lang); });
+    root.lang = lang;
+  }
+  addEventListener("DOMContentLoaded", function () {
+    var want = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+    show(/^zh/i.test(want) ? (/tw|hk|mo|hant/i.test(want) ? "zh-Hant" : "zh-Hans") : "en");
+    document.querySelectorAll("[data-to]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); show(b.dataset.to); });
+    });
+  });
+</script>
+</head>
+<body>
+<main class="doc">
+<nav><a href="./">ProfileSmith</a><a href="?lang=en" data-to="en">English</a><a href="?lang=zh-Hans" data-to="zh-Hans">简体中文</a><a href="?lang=zh-Hant" data-to="zh-Hant">繁體中文</a></nav>
+<article lang="en" id="en">
+<h1>ProfileSmith Support</h1>
+<h2>Why does the app ask for a folder?</h2>
+<p>Mac App Store apps can read only the folders you approve. Click Choose Profile Folder, then Allow Access. ProfileSmith opens the panel at the folder Xcode uses, and macOS remembers your choice.</p>
+<h2>Where does Xcode keep provisioning profiles?</h2>
+<p>Xcode 16 and later: ~/Library/Developer/Xcode/UserData/Provisioning Profiles. Earlier versions: ~/Library/MobileDevice/Provisioning Profiles. You can add any other folder with File › Add Profile Folder.</p>
+<h2>What does “No private key” mean?</h2>
+<p>None of the certificates in the profile has a matching private key in your keychain. Ask the teammate who created the certificate to export it as a .p12 file, then import it on this Mac.</p>
+<h2>How do I bring back a profile I removed?</h2>
+<p>Press ⌘Z right after moving it to the Trash, or restore it from the Trash in Finder. Delete Immediately can’t be undone.</p>
+<h2>Which files can I inspect?</h2>
+<p>.mobileprovision, .provisionprofile, .ipa, .xcarchive, .app and .appex.</p>
+<h2>Still stuck?</h2>
+<p>Describe the problem, your macOS version and your ProfileSmith version on <a href="https://github.com/wangwanjie/ProfileSmith/issues">GitHub Issues</a>. Please don’t attach real provisioning profiles, because issues are public.</p>
+</article>
+<article lang="zh-Hans" id="zh-Hans">
+<h1>ProfileSmith 技术支持</h1>
+<h2>为什么需要选择文件夹？</h2>
+<p>Mac App Store 应用只能读取你允许的文件夹。点按“选择描述文件文件夹”，再点“允许访问”即可。面板会直接停在 Xcode 使用的目录，macOS 会记住你的选择。</p>
+<h2>Xcode 把描述文件放在哪里？</h2>
+<p>Xcode 16 及以上：~/Library/Developer/Xcode/UserData/Provisioning Profiles。更早的版本：~/Library/MobileDevice/Provisioning Profiles。其他文件夹可以用“文件 › 添加描述文件文件夹”加入。</p>
+<h2>“缺少私钥”是什么意思？</h2>
+<p>描述文件里的证书在这台 Mac 的钥匙串中都没有对应的私钥。请创建证书的同事导出 .p12 文件，再导入到这台 Mac。</p>
+<h2>怎么找回移除的描述文件？</h2>
+<p>移到废纸篓后立即按 ⌘Z，或在访达的废纸篓里放回原处。“立即删除”无法撤销。</p>
+<h2>可以检查哪些文件？</h2>
+<p>.mobileprovision、.provisionprofile、.ipa、.xcarchive、.app 和 .appex。</p>
+<h2>仍有问题？</h2>
+<p>请在 <a href="https://github.com/wangwanjie/ProfileSmith/issues">GitHub Issues</a> 描述现象、macOS 版本和 ProfileSmith 版本。Issue 是公开的，请不要上传真实的描述文件。</p>
+</article>
+<article lang="zh-Hant" id="zh-Hant">
+<h1>ProfileSmith 技術支援</h1>
+<h2>為什麼需要選擇檔案夾？</h2>
+<p>Mac App Store App 只能讀取你允許的檔案夾。點按「選擇描述檔檔案夾」，再點「允許取用」即可。面板會直接停在 Xcode 使用的目錄，macOS 會記住你的選擇。</p>
+<h2>Xcode 把描述檔放在哪裡？</h2>
+<p>Xcode 16 以上：~/Library/Developer/Xcode/UserData/Provisioning Profiles。更早的版本：~/Library/MobileDevice/Provisioning Profiles。其他檔案夾可以用「檔案 › 加入描述檔檔案夾」加入。</p>
+<h2>「缺少私密金鑰」是什麼意思？</h2>
+<p>描述檔裡的憑證在這台 Mac 的鑰匙圈中都沒有對應的私密金鑰。請建立憑證的同事匯出 .p12 檔案，再匯入到這台 Mac。</p>
+<h2>怎麼找回移除的描述檔？</h2>
+<p>移到垃圾桶後立即按 ⌘Z，或在 Finder 的垃圾桶裡放回原處。「立即刪除」無法還原。</p>
+<h2>可以檢查哪些檔案？</h2>
+<p>.mobileprovision、.provisionprofile、.ipa、.xcarchive、.app 和 .appex。</p>
+<h2>仍有問題？</h2>
+<p>請在 <a href="https://github.com/wangwanjie/ProfileSmith/issues">GitHub Issues</a> 描述現象、macOS 版本和 ProfileSmith 版本。Issue 是公開的，請不要上傳真實的描述檔。</p>
+</article>
+</main>
+</body>
+</html>
